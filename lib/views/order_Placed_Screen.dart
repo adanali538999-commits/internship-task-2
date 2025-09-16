@@ -43,12 +43,16 @@ class ReceiptScreen extends StatelessWidget {
           SizedBox(height: height*0.023,),
           Center(
             child: ClipPath(
-                // ✅ FIXED HERE
-                clipper: CustomZigZagClipper(
+
+              clipper: CustomZigZagClipper(
                 zigzagHeight: 6,
                 zigzagWidth: 20,
                 cornerRadius: 16,
-                ),
+                cutPositions: [
+                  height * 0.30,
+                  height * 0.52,
+                ],
+              ),
 
                 child: Container(
                   width: width * 0.8,
@@ -170,52 +174,134 @@ class ReceiptScreen extends StatelessWidget {
                               fontSize: 13,
                               color: Color(0xff000000),
                               letterSpacing: -1
-                          )),
+                          ),
+                          ),
                         ],
                       ),
 
-                      /// Items
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Padding(
-                          padding: EdgeInsets.only(top: height * 0.01),
-                          child: Text(
+
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+
+                        children: [
+                          Text(
                             "Items:",
                             style: GoogleFonts.inter(
-                                fontWeight: FontWeight.w500,
-                                fontSize: 13,
-                                color: Color(0xff2E2E2E),
-                                letterSpacing: -1),
+                              fontWeight: FontWeight.w500,
+                              fontSize: 13,
+                              color: Color(0xff2E2E2E),
+                              letterSpacing: -1,
+                            ),
                           ),
-                        ),
+Spacer(),
+                          /// Loop all items with name + quantity
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                for (var item in receipt.items)
+                                  RichText(
+                                    text: TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: "${item.name}",
+                                          style: GoogleFonts.inter(
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 13,
+                                            color: Color(0xff000000),
+                                            letterSpacing: -1,
+                                          ),
+                                        ),
+                                        TextSpan(
+                                          text: " x ${item.quantity}",
+                                          style: GoogleFonts.inter(
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 13,
+                                            color: Color(0xffFF5934),
+                                            letterSpacing: -1,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                      for (var item in receipt.items)
-                        Padding(
-                          padding: EdgeInsets.only(
-                              left: width * 0.04, top: height * 0.005),
-                          child: Text(
-                            "${item.name} x ${item.quantity}",
-                            style: GoogleFonts.inter(
-                                fontWeight: FontWeight.w500,
-                                fontSize: 13,
-                                color: Color(0xff2E2E2E),
-                                letterSpacing: -1),
-                          ),
-                        ),
 
                       SizedBox(height: height * 0.02),
 
-                      _row("Items Price:", "${receipt.itemsPrice} Rs", width),
-                      _row("Discount:", "-${receipt.discount} Rs", width),
-                      _row("Total Bill:", "${receipt.totalBill} Rs", width,
-                          isBold: true),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Items Price:", style: GoogleFonts.inter(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 13,
+                              color: Color(0xff2E2E2E),
+                              letterSpacing: -1),),
+                          Text("${receipt.itemsPrice} Rs", style: GoogleFonts.inter(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                              color: Color(0xff000000),
+                              letterSpacing: -1
+                          ),),
+                        ],
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Discount:", style: GoogleFonts.inter(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 13,
+                              color: Color(0xff2E2E2E),
+                              letterSpacing: -1),),
+                          Text("-${receipt.discount} Rs", style: GoogleFonts.inter(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                              color: Color(0xff000000),
+                              letterSpacing: -1
+                          ),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Total Bill:", style: GoogleFonts.inter(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 13,
+                              color: Color(0xff2E2E2E),
+                              letterSpacing: -1),
+                          ),
+                          Text("${receipt.totalBill} Rs", style: GoogleFonts.inter(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                              color: Color(0xff000000),
+                              letterSpacing: -1
+                          ),
+                          ),
+                        ],
+                      ),
 
-                      SizedBox(height: height * 0.025),
+                      SizedBox(height: height * 0.032),
+                      DottedLine(
+                        dashLength: 6,
+                        dashGapLength: 4,
+                        lineThickness: 1,
+                        dashColor: Colors.grey,
+                      ),
+                      SizedBox(height: height * 0.033),
 
                       /// Reference
                       Text(
                         "Reference: ${receipt.reference}",
-                        style: const TextStyle(color: Colors.grey),
+                        style: GoogleFonts.inter(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xff2E2E2E),
+                          letterSpacing: -1,
+                        ),
                       ),
                     ],
                   ),
@@ -224,6 +310,58 @@ class ReceiptScreen extends StatelessWidget {
           ),
         ],
       ),
+      bottomNavigationBar: Container(
+        padding: EdgeInsets.symmetric(horizontal: width * 0.05, vertical: height * 0.02),
+        color: Colors.white,
+        child: Row(
+          children: [
+            Expanded(
+              child: SizedBox(
+                height: height * 0.065,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.black,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  onPressed: () {},
+                  child: Text("Share",
+                      style: GoogleFonts.inter(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.white,
+                          letterSpacing: -1
+                      )),
+                ),
+              ),
+            ),
+            SizedBox(width: width * 0.04),
+            Expanded(
+              child: SizedBox(
+                height: height * 0.065,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Color(0xffFF5934),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  onPressed: () {},
+                  child: Text("Download",
+                      style: GoogleFonts.inter(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.white,
+                          letterSpacing: -1
+                      )),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+
     );
   }
 
@@ -246,17 +384,21 @@ class ReceiptScreen extends StatelessWidget {
         ],
       ),
     );
+
+
   }
 }
 class CustomZigZagClipper extends CustomClipper<Path> {
   final double zigzagHeight;
   final double zigzagWidth;
   final double cornerRadius;
+  final List<double> cutPositions; // 👈 multiple cut Y positions
 
   CustomZigZagClipper({
     this.zigzagHeight = 6,
     this.zigzagWidth = 20,
     this.cornerRadius = 16,
+    required this.cutPositions,
   });
 
   @override
@@ -267,25 +409,21 @@ class CustomZigZagClipper extends CustomClipper<Path> {
     path.moveTo(0, cornerRadius);
     path.quadraticBezierTo(0, 0, cornerRadius, 0);
 
-    // 🔹 Top edge (straight, no zigzag)
+    // 🔹 Top edge
     path.lineTo(size.width - cornerRadius, 0);
 
     // 🔹 Top right rounded corner
     path.quadraticBezierTo(size.width, 0, size.width, cornerRadius);
 
-    // 🔹 Right edge → 2 cuts (evenly spaced)
-    double rightGap = size.height / 3;
-    path.lineTo(size.width, rightGap - zigzagWidth);
-    path.lineTo(size.width - zigzagHeight, rightGap);
-    path.lineTo(size.width, rightGap + zigzagWidth);
+    // 🔹 Right edge cuts
+    for (var cutY in cutPositions) {
+      path.lineTo(size.width, cutY - zigzagWidth);
+      path.lineTo(size.width - zigzagHeight, cutY);
+      path.lineTo(size.width, cutY + zigzagWidth);
+    }
 
-    path.lineTo(size.width, 2 * rightGap - zigzagWidth);
-    path.lineTo(size.width - zigzagHeight, 2 * rightGap);
-    path.lineTo(size.width, 2 * rightGap + zigzagWidth);
-
+    // 🔹 Continue to bottom-right corner
     path.lineTo(size.width, size.height - cornerRadius);
-
-    // 🔹 Bottom right rounded corner
     path.quadraticBezierTo(
         size.width, size.height, size.width - cornerRadius, size.height);
 
@@ -300,16 +438,14 @@ class CustomZigZagClipper extends CustomClipper<Path> {
     // 🔹 Bottom left rounded corner
     path.quadraticBezierTo(0, size.height, 0, size.height - cornerRadius);
 
-    // 🔹 Left edge → 2 cuts (evenly spaced)
-    double leftGap = size.height / 3;
-    path.lineTo(0, 2 * leftGap + zigzagWidth);
-    path.lineTo(zigzagHeight, 2 * leftGap);
-    path.lineTo(0, 2 * leftGap - zigzagWidth);
+    // 🔹 Left edge cuts
+    for (var cutY in cutPositions.reversed) {
+      path.lineTo(0, cutY + zigzagWidth);
+      path.lineTo(zigzagHeight, cutY);
+      path.lineTo(0, cutY - zigzagWidth);
+    }
 
-    path.lineTo(0, leftGap + zigzagWidth);
-    path.lineTo(zigzagHeight, leftGap);
-    path.lineTo(0, leftGap - zigzagWidth);
-
+    // 🔹 Back to top-left
     path.lineTo(0, cornerRadius);
 
     path.close();
@@ -317,8 +453,10 @@ class CustomZigZagClipper extends CustomClipper<Path> {
   }
 
   @override
-  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
+  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => true;
 }
+
+
 
 
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:internship_task_2/views/checkout_Screen.dart';
 
 import '../models/cart.dart';
 
@@ -305,7 +306,7 @@ SizedBox(height: height*0.126,),
                       padding: EdgeInsets.symmetric(horizontal: 24, vertical: 14),
                     ),
                     onPressed: () {
-
+                      Navigator.push(context, MaterialPageRoute(builder: (context)=>CheckoutScreen()));
                     },
                     child: Text(
                       "Buy Now",

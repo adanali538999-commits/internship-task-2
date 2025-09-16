@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:internship_task_2/views/onbroading_Screens.dart';
 //import 'package:internship_task_1/views/onBroading_Screens.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -13,12 +14,12 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-   /* Future.delayed(Duration(seconds: 2), () {
+   Future.delayed(Duration(seconds: 2), () {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => OnbroadingScreens()),
       );
-    });*/
+    });
   }
 
   Widget build(BuildContext context) {

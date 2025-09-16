@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:internship_task_2/views/home_Page.dart';
+import 'package:internship_task_2/views/order_Details.dart';
 import '../models/orders_Details.dart';
 
 class OrderConfirmed extends StatelessWidget {
@@ -36,7 +38,9 @@ class OrderConfirmed extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(context, MaterialPageRoute(builder: (context)=>HomePage()));
+                  },
                   child: Text("Home",
                       style: GoogleFonts.inter(
                           fontSize: 14,
@@ -58,7 +62,9 @@ class OrderConfirmed extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(context, MaterialPageRoute(builder: (context)=>OrderDetails()));
+                  },
                   child: Text("View Orders",
                       style: GoogleFonts.inter(
                         fontSize: 14,

@@ -35,7 +35,9 @@ class _AccountSettingsState extends State<AccountSettings> {
         backgroundColor: Colors.white,
         leading: Padding(
           padding:EdgeInsets.only(top: height*0.024,left: width*0.024),
-          child: IconButton(onPressed: (){}, icon: Icon(Icons.arrow_back),),
+          child: IconButton(onPressed: (){
+            Navigator.pop(context);
+          }, icon: Icon(Icons.arrow_back),),
         ),
       ),
       body:  SingleChildScrollView(

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:internship_task_2/views/create_Account.dart';
+import 'package:internship_task_2/views/home_Page.dart';
 
 class LoginScreen extends StatelessWidget {
    LoginScreen({super.key});
@@ -20,7 +22,9 @@ class LoginScreen extends StatelessWidget {
         backgroundColor: Colors.white,
         leading: Padding(
           padding:EdgeInsets.only(top: height*0.024,left: width*0.024),
-          child: IconButton(onPressed: (){}, icon: Icon(Icons.arrow_back),),
+          child: IconButton(onPressed: (){
+            Navigator.pop(context);
+          }, icon: Icon(Icons.arrow_back),),
         ),
       ),
       body:  SingleChildScrollView(
@@ -115,7 +119,9 @@ class LoginScreen extends StatelessWidget {
                   height: height*0.08,
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: (){}
+                    onPressed: (){
+                      Navigator.push(context, MaterialPageRoute(builder: (context)=>HomePage()));
+                    }
                     ,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Color(0xffFF5934),
@@ -167,7 +173,9 @@ class LoginScreen extends StatelessWidget {
                         child: Padding(
                           padding:  EdgeInsets.only(top:height*0.005, ),
                           child: GestureDetector(
-                            onTap: (){},
+                            onTap: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context)=>CreateAccount()));
+                            },
                             child: Text("Create Account",style: GoogleFonts.inter(
                               fontWeight: FontWeight.w600,
                               fontSize: 15,

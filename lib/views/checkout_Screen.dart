@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:internship_task_2/models/delivery_address.dart';
+import 'package:internship_task_2/views/order_Placed_Screen.dart';
 import '../models/cart.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -87,7 +88,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       appBar: AppBar(
         leading: Padding(
           padding: EdgeInsets.only(top: height * 0.024, left: width * 0.024),
-          child: IconButton(onPressed: () {}, icon: Icon(Icons.arrow_back)),
+          child: IconButton(onPressed: () {
+            Navigator.pop(context);
+          }, icon: Icon(Icons.arrow_back)),
         ),
       ),
       body: Column(
@@ -376,7 +379,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     ),
                     padding: EdgeInsets.symmetric(horizontal: 24, vertical: 14),
                   ),
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(context, MaterialPageRoute(builder: (context)=>ReceiptScreen()));
+                  },
                   child: Text(
                     "Place Order",
                     style: GoogleFonts.inter(

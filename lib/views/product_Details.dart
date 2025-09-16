@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:internship_task_2/views/cart_Details_Screen.dart';
 
 class ProductDetails extends StatefulWidget {
   ProductDetails({super.key});
@@ -24,7 +25,9 @@ class _ProductDetailsState extends State<ProductDetails> {
         leading: Padding(
           padding: EdgeInsets.only(top: height * 0.024, left: width * 0.024),
           child: IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pop(context);
+            },
             icon: Icon(Icons.arrow_back, color: Colors.black),
           ),
         ),
@@ -217,6 +220,7 @@ class _ProductDetailsState extends State<ProductDetails> {
                 padding: EdgeInsets.symmetric(horizontal: 24, vertical: 14),
               ),
               onPressed: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context)=>CartDetailScreen()));
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text("Added $quantity items to cart"),

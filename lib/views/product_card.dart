@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:internship_task_2/views/cart_Details_Screen.dart';
+import 'package:internship_task_2/views/product_Details.dart';
 
 class ProductCard extends StatelessWidget {
   ProductCard({
@@ -143,7 +145,9 @@ class ProductCard extends StatelessWidget {
               height: height * 0.05,
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=>ProductDetails()));
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Color(0xff000000),
                   shape: RoundedRectangleBorder(

@@ -2,9 +2,18 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:internship_task_2/views/notifications_Screen.dart';
+import 'package:internship_task_2/views/product_card.dart';
 
 class HomePage extends StatelessWidget {
   HomePage({super.key});
+
+  final List<Map<String, dynamic>> products = [
+    {"name": "Neon Wheat", "price": "1200 Rs", "oldPrice": "1600 Rs", "image": "assets/images/category-image-1.png"},
+    {"name": "Brand Wheat", "price": "1500 Rs", "oldPrice": "1800 Rs", "image": "assets/images/category-image-1.png"},
+    {"name": "Premium Wheat", "price": "2000 Rs", "oldPrice": "2500 Rs", "image": "assets/images/category-image-1.png"},
+    {"name": "Fresh Wheat", "price": "1000 Rs", "oldPrice": "1400 Rs", "image": "assets/images/category-image-1.png"},
+  ];
 
   final List<Map<String, String>> grains = [
     {"name": "Rice", "image": "assets/images/rice.png"},
@@ -41,7 +50,9 @@ class HomePage extends StatelessWidget {
         actions: [
           Padding(
             padding:EdgeInsets.only(right:width*0.021),
-            child: Image.asset("assets/images/notification-homepage.png")
+            child: GestureDetector(onTap: (){
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>NotificationsScreen()));
+            },child: Image.asset("assets/images/notification-homepage.png"))
           ),
         ],
       ),
@@ -170,7 +181,31 @@ class HomePage extends StatelessWidget {
                 ),
               ),
             ),
-            
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: width * 0.060),
+              child: GridView.builder(
+                itemCount: products.length,
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: width * 0.028,
+                  mainAxisSpacing: height * 0.018,
+                  childAspectRatio: (width * 0.42) / (height * 0.360),
+                ),
+                itemBuilder: (context, index) {
+                  final p = products[index];
+                  return ProductCard(
+                    height: height,
+                    width: width,
+                    name: p["name"]!,
+                    imagePath: p["image"]!,
+                    price: p["price"]!,
+                    oldPrice: p["oldPrice"]!,
+                  );
+                },
+              ),
+            ),
           ],
 
             ),
